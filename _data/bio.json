@@ -5,7 +5,7 @@
     "picture": "img/tomoki-square.jpg",
     "email": "tom@tomokicheung.com",
     "website": "https://tomokicheung.com",
-    "summary": "I'm pursuing a B.S. in Computer Science on the general track at the University of Hawaiʻi at Mānoa, and I expect to graduate in Fall 2027. Alongside school I run a small web development studio in Honolulu, building sites for businesses that don't have anyone technical on staff. I recently rebuilt my personal site at tomokicheung.com and kept the repository public, decision records included, so the reasoning behind it can be read alongside the code. I'm working toward a career where software and hardware meet.",
+    "summary": "I'm pursuing a B.S. in Computer Science on the general track at the University of Hawaiʻi at Mānoa, and I expect to graduate in Fall 2027. Alongside school I run a small web development studio in Honolulu, building sites for businesses that don't have anyone technical on staff. This semester I worked on a team of five building a full-stack web app with Next.js and PostgreSQL, where I handled deployment and the live database. I also rebuilt my personal site at tomokicheung.com and kept the repository public, decision records included, so the reasoning behind it can be read alongside the code. I'm working toward a career where software and hardware meet.",
     "location": {
       "postalCode": "96826",
       "city": "Honolulu",
@@ -36,13 +36,7 @@
       "name": "E-commerce"
     },
     {
-      "name": "Travel to Japan"
-    },
-    {
-      "name": "Hiking"
-    },
-    {
-      "name": "Time with Family"
+      "name": "Hardware and Software Integration"
     }
   ],
   "skills": [
@@ -60,9 +54,18 @@
     {
       "name": "Frameworks and Runtimes",
       "keywords": [
+        "Next.js",
+        "React",
         "Astro",
         "Jekyll",
         "Node.js"
+      ]
+    },
+    {
+      "name": "Databases",
+      "keywords": [
+        "PostgreSQL",
+        "Prisma"
       ]
     },
     {
@@ -73,6 +76,7 @@
         "GitHub",
         "GitHub Actions",
         "Wrangler CLI",
+        "Playwright",
         "VS Code",
         "Linux/Ubuntu"
       ]
@@ -80,6 +84,7 @@
     {
       "name": "Platforms and Deployment",
       "keywords": [
+        "Vercel",
         "Cloudflare Workers",
         "GitHub Pages",
         "Shopify",
