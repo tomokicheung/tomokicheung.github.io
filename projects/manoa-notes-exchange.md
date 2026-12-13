@@ -14,38 +14,40 @@ labels:
 summary: "A web app where UH Mānoa students share and rate study materials by course, semester and instructor, built by a team of five."
 ---
 
-Manoa Notes Exchange is a web application where UH Mānoa students share study materials for their courses. Students sign up with a hawaii.edu email, find a course, and see notes, study guides and practice problems organized by semester and instructor. They can upload links to their own materials, rate courses and individual materials, bookmark what they want to come back to, and report anything that doesn't belong. Admins manage courses and semester offerings, review reports, and can remove a material without deleting it.
+Manoa Notes Exchange is a web application where UH Mānoa students can share study materials for their courses. Students sign up with a hawaii.edu email, look up a course, and find notes, study guides and practice problems organized by semester and instructor. They can upload links to their own materials, rate courses and individual materials, bookmark materials they want to come back to, and report anything that doesn't belong. Admins manage courses and semester offerings, review reports, and can remove a material without deleting it.
 
-Five of us built it over three milestones for ICS 314 at UH Mānoa. The app uses Next.js and TypeScript, React Bootstrap for the interface, Prisma with a PostgreSQL database, and Playwright tests that run on every push through GitHub Actions. The live version is deployed on Vercel with a Neon database.
+Five of us developed the application over three milestones for ICS 314 at UH Mānoa. It uses Next.js and TypeScript, React Bootstrap for the interface, and Prisma with a PostgreSQL database. Playwright tests run on every push through GitHub Actions, and the deployed version runs on Vercel with a database hosted on Neon.
 
 <img class="img-fluid" src="../img/manoa-notes-exchange/mne-browse.jpg" alt="A course page on Manoa Notes Exchange showing filters, ratings and two shared materials">
 
-*A course page, with filters by instructor, type and semester, course and material ratings, and Report buttons.*
+*A course page with filters for instructor, type and semester, course and material ratings, and Report buttons.*
 
 ## My contributions
 
-I worked with Claude throughout this project, both to understand the parts of the stack I was new to and to write and check the code. I applied every change myself and reviewed it with `git diff`, lint, build and the test suite before merging.
+I worked with Claude throughout this project, both to understand parts of the stack that were new to me and to help write and review code. Rather than letting it modify our repository directly, I applied the changes myself and reviewed them with `git diff`, lint, the build and our tests before merging.
 
-- **Setup and deployment:** created the team's GitHub organization, deployed the app to Vercel with a Neon PostgreSQL database, and applied every database migration to the live database before its code was merged, so the live site never ran code that expected tables it didn't have yet.
-- **Upload:** built the Upload page and the server function that saves a material. Links are only accepted from Google Drive, Google Docs, Slides or Sheets, and GitHub, and the same rules are checked again on the server, so a lookalike link or a request that skips the page is refused.
-- **Data model:** added the instructor and semester offering tables that the rest of the app builds on, so a material belongs to a specific course, semester and instructor.
-- **Ratings, reports and admin tools:** course and material ratings, a Report button with an admin Reports tab (Keep or Remove), and admin tools to rename and delete courses and instructors safely.
-- **Sign-up and security fixes:** limited sign-up to hawaii.edu addresses with the check repeated on the server, made email sign-in case-insensitive, and fixed form errors that weren't showing in Safari.
-- **Project management and docs:** wrote and organized the issues and boards for each milestone, wrote team guides on how the app and database fit together, kept the project home page and User Guide current, and handled the final merges and test fixes before each submission.
+- **Setup and deployment:** I set up our GitHub organization and deployed the application to Vercel with a PostgreSQL database on Neon. I also handled applying database migrations to the deployed database before the related code was merged, so the live site wouldn't run code that expected tables it didn't have yet.
+- **Upload:** I worked on the Upload page and the server-side function that saves a material. Links are only accepted from Google Drive, Google Docs, Slides or Sheets, and GitHub, and the same rules are checked again on the server, since someone could skip the page and send a request directly.
+- **Data model:** I added the instructor and semester offering tables that other parts of the application rely on, so each material belongs to a specific course, semester and instructor.
+- **Ratings, reports and admin tools:** I worked on course and material ratings, a Report button with an admin Reports tab where a report can be kept or the material removed, and admin tools for renaming and deleting courses and instructors.
+- **Sign-up fixes:** I helped restrict sign-up to hawaii.edu addresses with the check repeated on the server, made sign-in emails case-insensitive, and fixed form error messages that weren't showing in Safari.
+- **Project management and documentation:** I drafted and organized the issues and project boards for each milestone, wrote guides on how our application and database fit together, kept our project home page and User Guide up to date, and handled the final merges and test fixes before each submission.
 
 <img class="img-fluid" src="../img/manoa-notes-exchange/mne-upload.jpg" alt="The Upload page with course, semester, instructor, type, link and description fields">
 
-*The Upload page. The instructor list narrows to the chosen semester, and only links from approved hosts are accepted.*
+*The Upload page. The instructor list narrows to the selected semester, and only links from approved sites are accepted.*
 
 ## What I learned
 
-Most of the websites I'd built before this were single pages that handed anything server-side to an outside service. This was the first application where we wrote and maintained our own back end, and it taught me a few things I don't think I'd have learned working alone.
+Before this project, most of the websites I'd developed were single pages that relied on outside services for anything that needed server-side processing. This was the first application where we had to develop and maintain our own back end, and there were a few things I don't think I would have learned to the same extent working on my own.
 
-The first was that there are two databases to think about, not one. Each of us had a local database for development, and the live site had its own. A change to the database had to reach the live one before the code that needed it, and a command pointed at the wrong one could do real damage. I got into the habit of checking which database a command was targeting before running it.
+The first was that there were two databases to keep in mind rather than one. Each of us had a local database for development, and the deployed application had its own. A change to the database had to reach the deployed one before the code that depended on it, and a command run against the wrong database could cause real problems. I got into the habit of checking which database a command was targeting before running it.
 
-The second was that the server has to check everything itself. Validation in the browser makes a form easier to use, but anyone can skip the page and send a request directly. Who's allowed to do something, and who did it, has to come from the signed-in session, not from anything the form sends.
+The second was that the server needs to check things for itself. Validation in the browser makes a form easier to use, but someone could bypass the page and send a request directly. My understanding now is that decisions about who is allowed to do something, and who did it, should come from the signed-in session rather than from what the form sends.
 
-The third was about working as a team. Some of the issues I wrote early on were longer and more detailed than they needed to be, which made them harder for teammates to pick up, not easier. Smaller issues with a clear definition of done worked better. Near the end, a test that passed on my machine failed on a fresh database because it depended on data that only existed locally, which was a good reminder that "works for me" isn't the same as working.
+The third was about working as a team. Some of the issues I wrote early on were longer and more detailed than they needed to be, which made them harder for teammates to approach rather than easier. Smaller issues with a clearer idea of what "done" meant worked better for us. Near the end of the project, a test that passed on my machine failed on a fresh database because it depended on data that only existed locally. That made me more aware that something working in my own environment doesn't necessarily mean it works everywhere else.
+
+I don't think I could have developed every part of this application independently at my current level of experience. Working on it with my team and with Claude gave me a better understanding of how the pieces fit together, and a clearer sense of what I still need to learn.
 
 <img class="img-fluid" src="../img/manoa-notes-exchange/mne-admin-reports.jpg" alt="The admin Reports tab listing an open report with Keep and Remove buttons">
 
